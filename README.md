@@ -4,7 +4,7 @@
 
 A hands-on blue-team project focused on examining Windows Security event logs, understanding authentication activity, correlating evidence, and producing a structured SOC investigation report.
 
-This project is conducted in a controlled personal lab. Findings will be based on observed evidence; simulated activity will be clearly labelled.
+Findings will be based on observed evidence; simulated activity will be clearly labelled.
 
 ## Objectives
 
@@ -32,20 +32,12 @@ Initial event IDs of interest:
 
 An event ID alone does not prove malicious activity. Conclusions will require context and corroborating evidence.
 
-## Planned repository structure
+## Repository structure
 
 - `documentation/` — lab notes, event analysis, timeline, and lessons learned
-- `evidence/screenshots/` — sanitized screenshots
-- `evidence/exported-events/` — sanitized event exports where appropriate
+- `evidence/screenshots/` — project screenshots
+- `evidence/exported-events/` — event exports used for analysis
 - `reports/` — final investigation report
-
-## Evidence and safety
-
-- Do not publish passwords, tokens, personal data, or other secrets.
-- Review exported event logs before publishing; logs may contain usernames, machine names, IP addresses, and other identifying details.
-- Preserve original evidence privately and publish only appropriately sanitized copies.
-- Distinguish observed events from activity intentionally generated for testing.
-- Record uncertainties and limitations rather than guessing.
 
 ## Project status
 
