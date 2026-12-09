@@ -41,7 +41,7 @@ An event ID alone does not prove malicious activity. Conclusions will require co
 
 ## Project status
 
-**In progress — environment baseline established.** Authentication event collection and analysis have not yet been completed.
+**Investigation documented — screenshot evidence pending.** Environment baseline, audit-policy review, authentication-event analysis, timeline, and investigation report are documented. Screenshots will be added after a separate evidence review.
 
 ## Tools
 
