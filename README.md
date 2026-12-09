@@ -36,16 +36,27 @@ An event ID alone does not prove malicious activity. Conclusions will require co
 
 See [Detection Engineering](documentation/detection-engineering.md) for the proposed repeated-failures-followed-by-success detection logic, correlation fields, threshold, false-positive considerations, and manual validation limitations.
 
+## Project 1.2 — Windows Account Lifecycle Investigation
+
+A focused investigation of local account creation, enablement, password-related changes, and local group membership.
+
+- [Account lifecycle event analysis](documentation/account-lifecycle-analysis.md)
+- [Account lifecycle timeline](documentation/account-lifecycle-timeline.md)
+- [Proposed account lifecycle detection logic](documentation/account-lifecycle-detection.md)
+- [SOC investigation report](reports/account-lifecycle-investigation-report.md)
+
+The reviewed events (4720, 4722, 4724, 4732, and 4738) were associated with the same subject Logon ID. The test account was added to the local Users group. The evidence is consistent with controlled lab account setup and does not establish compromise or administrator privileges. The detection logic is a design specification, not a deployed SIEM rule.
+
 ## Repository structure
 
-- `documentation/` — lab notes, event analysis, timeline, detection logic, and lessons learned
+- `documentation/` — lab notes, event analysis, timelines, detection logic, and lessons learned for both investigations
 - `evidence/screenshots/` — project screenshots
 - `evidence/exported-events/` — event exports used for analysis
 - `reports/` — final investigation report
 
 ## Project status
 
-**Investigation and detection logic documented — screenshot evidence and final quality review pending.** Environment baseline, audit-policy review, authentication-event analysis, timeline, investigation report, and a platform-neutral detection specification are documented. Detection logic was manually checked against the lab timeline; it has not been deployed or executed in a SIEM.
+**Project 1.1:** Core investigation and detection logic documented; screenshot evidence and final quality review remain pending. The detection specification was manually checked against the lab timeline but was not deployed in a SIEM.\n\n**Project 1.2:** Account lifecycle event analysis, timeline, proposed detection logic, and SOC report documented. The analytic is a design specification and has not been deployed or executed in a SIEM.
 
 ## Tools
 
