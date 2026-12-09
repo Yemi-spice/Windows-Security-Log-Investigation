@@ -1,0 +1,86 @@
+# Investigation Report: Controlled SMB Password-Guessing Simulation
+
+## Executive summary
+
+A controlled password-guessing simulation was conducted against a Windows lab host using Hydra over the Server Message Block (SMB) service. The test targeted a deliberately created lab account.
+
+Windows Security auditing recorded repeated failed network logons for the test account, followed by successful network authentication. The successful logon evidence identified NTLM V1.
+
+The available evidence is consistent with the controlled test. Exact one-to-one timestamp correlation between each Hydra execution and individual Windows events was not established. This investigation does not indicate an actual compromise.
+
+## Scope and environment
+
+- **Source:** Kali Linux lab system
+- **Target:** Windows lab system
+- **Service tested:** SMB
+- **Account:** `labtarget` (test account)
+- **Testing tool:** Hydra
+- **Log source:** Windows Security event log
+
+The test was performed twice in the user's controlled lab. The report intentionally uses generic system labels rather than publishing hostnames or network addresses.
+
+## Evidence reviewed
+
+| Evidence | Observation | Interpretation |
+|---|---|---|
+| Network service discovery | SMB (TCP 445) was reachable on the Windows lab target | The service was available for the controlled test |
+| Hydra output | The password-list test reported a valid credential for the test account | The test identified a working credential |
+| Event ID 4625 | Repeated failed network logons for `labtarget` | Authentication attempts failed |
+| Event ID 4625 status | Status `0xC000006D`; SubStatus `0xC000006A` | General logon failure with incorrect-password substatus |
+| Event ID 4625 logon type | Logon Type 3 | Network logon |
+| Event ID 4625 authentication | NTLM | NTLM authentication was used |
+| Event ID 4624 | Successful network logon for `labtarget` from the same lab source | A network logon session was created |
+| Event ID 4624 package | NTLM V1 | The successful session used the NTLM V1 protocol variant |
+
+## Event timeline
+
+Windows Event Viewer showed the following selected sequence on 9 December 2026:
+
+| Time (Windows local time) | Event ID | Observed activity |
+|---|---:|---|
+| 10:20:56–10:21:04 | 4625 × 3 | Failed network logons |
+| 10:21:07 | 4624 | Successful logon |
+| 11:02:29–11:02:39 | 4625 × 4 | Failed network logons |
+| 11:02:42 | 4624 | Successful logon |
+| 11:18:50–11:19:01 | 4625 × 4 | Failed network logons |
+| 11:19:05 | 4624 | Successful logon |
+| 11:22:39 | 4624 | Additional successful logon observed |
+
+The selected event list therefore contains 11 failed logons across these clusters. The events show a repeated pattern of failed network authentication followed by successful logon events.
+
+The Hydra terminal output and Windows event records support the overall test narrative. However, clock/time-zone differences and the absence of exact per-attempt correlation mean that individual event records cannot all be attributed to a particular Hydra execution with certainty.
+
+## Analysis
+
+1. The repeated Event ID 4625 records identify failed network authentication attempts against the same test account.
+2. SubStatus `0xC000006A` identifies an incorrect-password condition.
+3. Event ID 4624 confirms that successful network authentication for the test account also occurred.
+4. The successful event's authentication details identify NTLM V1. This is a legacy protocol and should be treated as a separate security-hardening finding.
+5. Hydra reported a valid credential during the controlled password-list test. Together, the tool output and Windows telemetry are consistent with the test having succeeded.
+
+These findings demonstrate a controlled password-guessing exercise and the resulting Windows authentication telemetry. They do not establish malicious activity or compromise of a real environment.
+
+## MITRE ATT&CK mapping
+
+- **T1110 — Brute Force:** The broad technique associated with repeated authentication attempts.
+- **T1110.001 — Password Guessing:** The closest sub-technique for the password-list testing method used in this lab.
+
+This mapping describes the simulated technique, not malicious intent.
+
+## Recommendations
+
+- Prefer modern authentication protocols and disable NTLM V1 where compatibility requirements permit.
+- Review SMB exposure and restrict access to trusted systems and networks.
+- Apply strong, unique passwords and an appropriate account lockout or throttling policy.
+- Monitor repeated Event ID 4625 failures and correlate them with Event ID 4624 successes using account, source, logon type and time.
+- Review successful network logons using legacy authentication protocols.
+
+## Limitations
+
+- Exact timestamp correlation between each Hydra execution and each Windows event was not established.
+- The available evidence does not prove that every failed logon in the selected time window was generated by Hydra.
+- This is a controlled lab simulation; no real-world compromise is claimed.
+
+## Conclusion
+
+The lab successfully demonstrated how password-guessing activity against SMB can appear in Windows Security logs. The investigation identified repeated failed network logons, successful authentication for the test account, and use of NTLM V1. The case provides practical evidence for authentication-event triage and detection of password-guessing patterns.
