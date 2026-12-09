@@ -32,16 +32,20 @@ Initial event IDs of interest:
 
 An event ID alone does not prove malicious activity. Conclusions will require context and corroborating evidence.
 
+## Detection engineering
+
+See [Detection Engineering](documentation/detection-engineering.md) for the proposed repeated-failures-followed-by-success detection logic, correlation fields, threshold, false-positive considerations, and manual validation limitations.
+
 ## Repository structure
 
-- `documentation/` — lab notes, event analysis, timeline, and lessons learned
+- `documentation/` — lab notes, event analysis, timeline, detection logic, and lessons learned
 - `evidence/screenshots/` — project screenshots
 - `evidence/exported-events/` — event exports used for analysis
 - `reports/` — final investigation report
 
 ## Project status
 
-**Investigation documented — screenshot evidence pending.** Environment baseline, audit-policy review, authentication-event analysis, timeline, and investigation report are documented. Screenshots will be added after a separate evidence review.
+**Investigation and detection logic documented — screenshot evidence and final quality review pending.** Environment baseline, audit-policy review, authentication-event analysis, timeline, investigation report, and a platform-neutral detection specification are documented. Detection logic was manually checked against the lab timeline; it has not been deployed or executed in a SIEM.
 
 ## Tools
 
