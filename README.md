@@ -50,6 +50,17 @@ Review of process creation, special-privilege assignments, and service-installat
 
 The sampled 4688 records showed standard Windows processes and plausible parent-child relationships. The 4672 events related to SYSTEM and NETWORK SERVICE. No 4697 records were returned by the Security log query. The available evidence is consistent with benign operating-system/service activity; no suspicious process execution or privilege abuse was established. The 4697 result is a limitation of the reviewed data, not proof that no service was installed. Monitoring recommendations are proposals only and were not deployed in a SIEM.
 
+## Project 1.4 — SOC Alert Triage and Process Investigation
+
+A simulated alert-triage exercise using actual Sysmon Event ID 1 telemetry and a Windows process inventory query. The review examined a high-integrity PowerShell process and its reported RuntimeBroker parent relationship.
+
+- [Case 004 alert triage record](documentation/case-004-alert-triage.md)
+- [Process correlation analysis](documentation/case-004-process-correlation.md)
+- [Evidence timeline](documentation/case-004-timeline.md)
+- [SOC investigation report](reports/case-004-soc-investigation-report.md)
+
+**Disposition:** Inconclusive; no malicious activity established. The PowerShell event was generated during the analyst's own lab investigation. RuntimeBroker was identified as the reported parent, and the current process query showed PID 2524 running from the expected System32 path. However, the corresponding RuntimeBroker creation event was not found in the 500 most recent Sysmon Event ID 1 records searched. No genuine EDR/SIEM alert was received; the alert hypothesis was created for this exercise. No containment or production response action was performed.
+
 ## Repository structure
 
 - `documentation/` — lab notes, event analysis, timelines, detection logic, and monitoring considerations
@@ -62,12 +73,13 @@ The sampled 4688 records showed standard Windows processes and plausible parent-
 - **Project 1.1:** Core investigation and detection logic documented; screenshot evidence and final quality review remain pending. Detection specification manually checked against the lab timeline; not deployed in a SIEM.
 - **Project 1.2:** Account lifecycle analysis, timeline, proposed detection logic, and SOC report documented. Analytic not deployed or executed in a SIEM.
 - **Project 1.3:** Process and privilege review, timeline, monitoring considerations, and SOC report documented. Findings are likely benign; no suspicious activity established. No SIEM analytic deployed or tested.
+- **Project 1.4:** Case 004 triage record, process correlation, timeline, and SOC report documented. Simulated alert hypothesis; no malicious activity established. No genuine EDR/SIEM alert or production response action.
 
 ## Tools
 
 - Windows Event Viewer
 - Windows PowerShell
-- Sysmon (service confirmed running; event collection and configuration to be validated)
+- Sysmon (service and Event IDs 1, 3, and 11 confirmed during this exercise)
 
 ## Author
 
