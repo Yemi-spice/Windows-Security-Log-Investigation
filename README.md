@@ -61,11 +61,22 @@ A simulated alert-triage exercise using actual Sysmon Event ID 1 telemetry and a
 
 **Disposition:** Inconclusive; no malicious activity established. The PowerShell event was generated during the analyst's own lab investigation. RuntimeBroker was identified as the reported parent, and the current process query showed PID 2524 running from the expected System32 path. However, the corresponding RuntimeBroker creation event was not found in the 500 most recent Sysmon Event ID 1 records searched. No genuine EDR/SIEM alert was received; the alert hypothesis was created for this exercise. No containment or production response action was performed.
 
+## Project 1.5 — Phishing Email Analysis
+
+A controlled analysis of a fictional account-verification email. The exercise reviews social-engineering indicators, sender and routing fields, authentication-result interpretation, and a defanged URL.
+
+- [Fictional email evidence](evidence/phishing-samples/case-005-fictional-email.md)
+- [Phishing indicator and header assessment](documentation/case-005-phishing-analysis.md)
+- [SOC investigation report](reports/case-005-phishing-investigation-report.md)
+
+**Disposition:** Likely phishing within the fictional exercise. The message used urgency, account-restriction pressure, vague sign-in claims, and an unverified generic-looking destination. The supplied SPF, DKIM, and DMARC values were `none`, not explicit failures. Header domains shared the same parent domain or a subdomain; no unrelated-domain mismatch was established. No live URL, DNS, reputation, or threat-intelligence checks were performed. This was not a real incident.
+
 ## Repository structure
 
 - `documentation/` — lab notes, event analysis, timelines, detection logic, and monitoring considerations
 - `evidence/screenshots/` — project screenshots
 - `evidence/exported-events/` — event exports used for analysis
+- `evidence/phishing-samples/` — synthetic email artifacts used in phishing-analysis exercises
 - `reports/` — final investigation reports
 
 ## Project status
@@ -74,6 +85,7 @@ A simulated alert-triage exercise using actual Sysmon Event ID 1 telemetry and a
 - **Project 1.2:** Account lifecycle analysis, timeline, proposed detection logic, and SOC report documented. Analytic not deployed or executed in a SIEM.
 - **Project 1.3:** Process and privilege review, timeline, monitoring considerations, and SOC report documented. Findings are likely benign; no suspicious activity established. No SIEM analytic deployed or tested.
 - **Project 1.4:** Case 004 triage record, process correlation, timeline, and SOC report documented. Simulated alert hypothesis; no malicious activity established. No genuine EDR/SIEM alert or production response action.
+- **Project 1.5:** Fictional phishing email, indicator/header assessment, and SOC report documented. Likely-phishing exercise disposition; no live infrastructure checks or real-world incident response.
 
 ## Tools
 
