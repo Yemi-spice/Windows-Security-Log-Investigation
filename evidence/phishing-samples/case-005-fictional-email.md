@@ -1,4 +1,6 @@
-# Case 005 — Fictional Email Evidence
+# Project 1.5 — Phishing Email Investigation & Threat Analysis
+
+## Case 005 — Fictional Email Evidence
 
 > **Exercise artifact:** Synthetic email created for a controlled SOC phishing-analysis exercise. It is not a real message and was not delivered to or received from any organisation.
 
