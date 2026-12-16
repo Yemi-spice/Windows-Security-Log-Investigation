@@ -1,4 +1,6 @@
-# Case 005 — Phishing Indicator and Header Assessment
+# Project 1.5 — Phishing Email Investigation & Threat Analysis
+
+## Case 005 — Indicator and Header Assessment
 
 ## 1. Purpose and scope
 
