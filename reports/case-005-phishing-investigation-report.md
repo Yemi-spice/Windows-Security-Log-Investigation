@@ -1,4 +1,6 @@
-# SOC Investigation Report — Case 005
+# Phishing Email Investigation & Threat Analysis
+
+## SOC Investigation Report — Case 005
 
 ## 1. Executive summary
 
