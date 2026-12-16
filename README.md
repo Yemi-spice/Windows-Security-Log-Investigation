@@ -61,7 +61,7 @@ A simulated alert-triage exercise using actual Sysmon Event ID 1 telemetry and a
 
 **Disposition:** Inconclusive; no malicious activity established. The PowerShell event was generated during the analyst's own lab investigation. RuntimeBroker was identified as the reported parent, and the current process query showed PID 2524 running from the expected System32 path. However, the corresponding RuntimeBroker creation event was not found in the 500 most recent Sysmon Event ID 1 records searched. No genuine EDR/SIEM alert was received; the alert hypothesis was created for this exercise. No containment or production response action was performed.
 
-## Project 1.5 — Phishing Email Analysis
+## Project 1.5 — Phishing Email Investigation & Threat Analysis
 
 A controlled analysis of a fictional account-verification email. The exercise reviews social-engineering indicators, sender and routing fields, authentication-result interpretation, and a defanged URL.
 
